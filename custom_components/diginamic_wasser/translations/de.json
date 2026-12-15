@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "diginamic Wasserzähler",
+        "description": "Die 14-stellige Zählernummer steht auf der Vorderseite des Wasserzählers. Die Gemeinde-Kennung steht in der Portal-Adresse (…/frontend/<Gemeinde>/login), für Rietheim-Weilheim: rietheim-weilheim.",
+        "data": {
+          "meter_number": "Zählernummer",
+          "tenant": "Gemeinde-Kennung"
+        }
+      }
+    },
+    "error": {
+      "invalid_meter": "Das Portal kennt diese Zählernummer nicht.",
+      "invalid_tenant": "Gemeinde-Kennung nicht gefunden.",
+      "cannot_connect": "Das Bürgerportal ist nicht erreichbar.",
+      "unknown": "Unerwarteter Fehler beim Abruf."
+    },
+    "abort": {
+      "already_configured": "Dieser Zähler ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageintervall",
+        "description": "Das Portal liefert nur einen Zählerstand pro Tag. Ein Intervall von 6 Stunden reicht aus.",
+        "data": {
+          "scan_interval_hours": "Abfrageintervall (Stunden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meter_reading": {
+        "name": "Zählerstand"
+      },
+      "daily_consumption": {
+        "name": "Verbrauch letzter Tag"
+      },
+      "last_reading_time": {
+        "name": "Letzte Messung"
+      }
+    },
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "import_history": {
+        "name": "Historie importieren"
+      }
+    }
+  },
+  "exceptions": {
+    "sensor_missing": {
+      "message": "Der Zählerstand-Sensor wurde noch nicht angelegt. Bitte kurz warten und erneut versuchen."
+    },
+    "portal_error": {
+      "message": "Das Bürgerportal konnte nicht abgefragt werden: {error}"
+    },
+    "no_readings": {
+      "message": "Das Portal hat keine Zählerstände geliefert."
+    },
+    "no_statistics": {
+      "message": "Für den Zählerstand-Sensor gibt es noch keine Statistik. Home Assistant legt sie alle 5 Minuten an. Bitte in 5 bis 10 Minuten erneut versuchen."
+    }
+  }
+}

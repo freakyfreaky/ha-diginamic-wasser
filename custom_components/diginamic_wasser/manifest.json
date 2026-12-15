@@ -1,0 +1,20 @@
+{
+  "domain": "diginamic_wasser",
+  "name": "diginamic Wasserzähler (Netze BW Bürgerportal)",
+  "after_dependencies": [
+    "recorder"
+  ],
+  "codeowners": [
+    "@freakyfreaky"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "persistent_notification"
+  ],
+  "documentation": "https://github.com/freakyfreaky/ha-diginamic-wasser",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/freakyfreaky/ha-diginamic-wasser/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "diginamic water meter",
+        "description": "The 14-character meter number is printed on the front of the water meter. The municipality ID is part of the portal address (…/frontend/<municipality>/login), e.g. rietheim-weilheim.",
+        "data": {
+          "meter_number": "Meter number",
+          "tenant": "Municipality ID"
+        }
+      }
+    },
+    "error": {
+      "invalid_meter": "The portal does not know this meter number.",
+      "invalid_tenant": "Municipality ID not found.",
+      "cannot_connect": "The citizen portal is not reachable.",
+      "unknown": "Unexpected error while fetching data."
+    },
+    "abort": {
+      "already_configured": "This meter is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling interval",
+        "description": "The portal only provides one meter reading per day. A 6 hour interval is enough.",
+        "data": {
+          "scan_interval_hours": "Polling interval (hours)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meter_reading": {
+        "name": "Meter reading"
+      },
+      "daily_consumption": {
+        "name": "Consumption last day"
+      },
+      "last_reading_time": {
+        "name": "Last reading"
+      }
+    },
+    "binary_sensor": {
+      "alarm": {
+        "name": "Alarm"
+      }
+    },
+    "button": {
+      "import_history": {
+        "name": "Import history"
+      }
+    }
+  },
+  "exceptions": {
+    "sensor_missing": {
+      "message": "The meter reading sensor has not been created yet. Please wait a moment and try again."
+    },
+    "portal_error": {
+      "message": "The citizen portal could not be queried: {error}"
+    },
+    "no_readings": {
+      "message": "The portal returned no meter readings."
+    },
+    "no_statistics": {
+      "message": "There are no statistics for the meter reading sensor yet. Home Assistant creates them every 5 minutes. Please try again in 5 to 10 minutes."
+    }
+  }
+}
